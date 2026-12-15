@@ -97,7 +97,7 @@ const Renderer = {
                     ${webLink}
                     <span class="badge badge-rank ${rankClass}">${rankLabel}</span>
                     ${isJT ? `<span class="badge badge-journal-type">${this.t('journalType')}</span>` : ''}
-                    <span class="badge badge-category">${this.esc(venue.category_zh)}</span>
+                    <span class="badge badge-category">${this.esc(I18N.locale === 'zh' ? venue.category_zh : (venue.category_en || venue.category_zh))}</span>
                 </div>
             </div>
             ${this.buildTimeline(venue, tl)}
@@ -136,7 +136,7 @@ const Renderer = {
             const now = new Date();
             const diffDays = Math.ceil((target - now) / 86400000);
             if (diffDays < 0) return { text: this.t('overdue'), cls: 'cd-overdue' };
-            if (diffDays === 0) return { text: '⚠ ' + this.t('daysLeft').replace('d left','Today'), cls: 'cd-urgent' };
+            if (diffDays === 0) return { text: '⚠ ' + this.t('today'), cls: 'cd-urgent' };
             if (diffDays <= 7) return { text: `⚠ ${diffDays}d`, cls: 'cd-urgent' };
             if (diffDays <= 30) return { text: `${diffDays}d`, cls: 'cd-soon' };
             return { text: `${diffDays}d`, cls: 'cd-ok' };
@@ -186,7 +186,7 @@ const Renderer = {
 
         // Title + legend
         if (this.ganttHeader) {
-            this.ganttHeader.innerHTML = `<div class="gantt-title">${this.t('ganttTitle')}</div><div class="gantt-legend">${this.t('ganttLegend')} <span class="gleg sub">▼投稿</span> → <span class="gleg sub">■${this.t('ganttSubmission')}</span> → <span class="gleg review">●${this.t('ganttReview')}</span> → <span class="gleg conf">▼会议</span></div>`;
+            this.ganttHeader.innerHTML = `<div class="gantt-title">${this.t('ganttTitle')}</div><div class="gantt-legend">${this.t('ganttLegend')} <span class="gleg sub">▼${this.t('submissionDeadline')}</span> → <span class="gleg sub">■${this.t('ganttSubmission')}</span> → <span class="gleg review">●${this.t('ganttReview')}</span> → <span class="gleg conf">▼${this.t('conferenceDate')}</span></div>`;
         }
 
         // Sticky months header

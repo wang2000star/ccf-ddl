@@ -776,3 +776,9 @@ a:hover { text-decoration: underline; }
     .card-grid { display: block; }
     .venue-card { break-inside: avoid; margin-bottom: 10px; }
 }
+/* Category labels can exceed the width of a compact card in English. */
+.venue-card-header { flex-direction:column; }
+.venue-badges { max-width:100%; }
+.badge-category { white-space:normal; overflow-wrap:anywhere; }
+.header-actions { flex-shrink:0; }
+@media(max-width:480px){.logo-text{font-size:0.94rem}.header-inner{gap:6px}.logo{min-width:0}}

@@ -32,6 +32,7 @@ const App = {
         this.setupSortFilter();
         this.setupViewToggle();
         this.setupLanguageToggle();
+        I18N.updateDOM();
 
         // Load data
         try {
@@ -159,7 +160,8 @@ const App = {
         if (!btn) return;
 
         btn.addEventListener('click', () => {
-            I18n.toggle();
+            I18N.toggle();
+            this.populateCategories();
             // Re-render to update card labels
             this.refresh();
         });
@@ -169,13 +171,16 @@ const App = {
         const select = document.getElementById('categoryFilter');
         if (!select) return;
 
+        const selected = select.value;
+        select.length = 1;
         const categories = DataLoader.getCategories();
         for (const cat of categories) {
             const option = document.createElement('option');
             option.value = cat.zh;
-            option.textContent = `${cat.zh} (${cat.en})`;
+            option.textContent = I18N.locale === 'zh' ? cat.zh : (cat.en || cat.zh);
             select.appendChild(option);
         }
+        select.value = selected;
     }
 };
 

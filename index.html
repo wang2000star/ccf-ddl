@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CCF Timeline - CCF 会议/期刊时间线</title>
-    <meta name="description" content="CCF推荐国际学术会议和期刊时间线查询 - 投稿截止、Rebuttal、录用通知、会议日期">
-    <link rel="stylesheet" href="css/style.css">
+    <title>CCF Conference and Journal Timeline</title>
+    <meta name="description" content="Browse submission deadlines and publication dates for CCF conferences and journals.">
+    <link rel="stylesheet" href="css/style.css?v=20261215">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
 </head>
 <body>
@@ -14,13 +14,12 @@
         <div class="header-inner">
             <div class="logo">
                 <span class="logo-icon">📅</span>
-                <h1 class="logo-text" data-i18n="appTitle">CCF Timeline</h1>
+                <h1 class="logo-text" data-i18n="appTitle">CCF Conference/Journal Timeline</h1>
             </div>
             <div class="header-actions">
                 <button class="btn btn-sm lang-toggle" id="langToggle" title="Switch Language / 切换语言">
-                    <span class="lang-zh">中</span><span class="lang-divider">/</span><span class="lang-en">EN</span>
-                </button>
-                <a href="https://github.com/wang2000star/ccfddl" class="btn btn-sm btn-ghost" target="_blank" title="GitHub">
+                    简体中文</button>
+                <a href="https://github.com/wang2000star/ccf-ddl" class="btn btn-sm btn-ghost" target="_blank" title="GitHub">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
                 </a>
             </div>
@@ -38,8 +37,8 @@
 
             <!-- Type Toggle -->
             <div class="toggle-group" id="typeToggle">
-                <button class="toggle-btn active" data-type="conference" data-i18n="typeConference">会议</button>
-                <button class="toggle-btn" data-type="journal" data-i18n="typeJournal">期刊</button>
+                <button class="toggle-btn active" data-type="conference" data-i18n="typeConference">Conferences</button>
+                <button class="toggle-btn" data-type="journal" data-i18n="typeJournal">Journals</button>
             </div>
 
             <!-- Rank Filter -->
@@ -51,19 +50,19 @@
 
             <!-- Category Filter -->
             <select id="categoryFilter" class="select-filter">
-                <option value="all" data-i18n="categoryAll">全部领域</option>
+                <option value="all" data-i18n="categoryAll">All Categories</option>
             </select>
 
             <!-- Sort -->
             <select id="sortFilter" class="select-filter">
-                <option value="deadline" data-i18n="sortDeadline">按投稿时间</option>
-                <option value="conference" data-i18n="sortConference">按会议时间</option>
+                <option value="deadline" data-i18n="sortDeadline">By Deadline</option>
+                <option value="conference" data-i18n="sortConference">By Conf Date</option>
             </select>
 
             <!-- View Toggle -->
             <div class="toggle-group" id="viewToggle">
-                <button class="toggle-btn active" data-view="cards" title="卡片视图">📇 卡片</button>
-                <button class="toggle-btn" data-view="vertical" title="时间轴">📅 时间轴</button>
+                <button class="toggle-btn active" data-view="cards" data-i18n="cards">📇 Cards</button>
+                <button class="toggle-btn" data-view="vertical" data-i18n="vertical">📅 Timeline</button>
             </div>
         </div>
     </section>
@@ -94,29 +93,29 @@
     <!-- Empty State -->
     <div class="empty-state" id="emptyState" style="display:none;">
         <div class="empty-icon">🔍</div>
-        <h2 data-i18n="noResults">没有找到匹配的结果</h2>
-        <p data-i18n="noResultsHint">尝试调整筛选条件或搜索关键词</p>
+        <h2 data-i18n="noResults">No matching results</h2>
+        <p data-i18n="noResultsHint">Try adjusting filters or search keywords</p>
     </div>
 
     <!-- Loading State -->
     <div class="loading-state" id="loadingState">
         <div class="spinner"></div>
-        <p data-i18n="loading">加载中...</p>
+        <p data-i18n="loading">Loading...</p>
     </div>
 
     <!-- Footer -->
-    <footer class="footer"><a class="wfz-home" href="https://wfz521.com/" style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;white-space:nowrap;font:600 13px/1.5 system-ui,sans-serif;color:inherit;text-decoration:none;padding:5px 0;"><svg aria-hidden="true" width="21" height="21" style="flex:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#124c47"/><circle cx="30.7" cy="12.5" r="4.1" fill="#ffc17a"/><path d="m6.5 17 8 15L22 16l7.5 16 7-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>WFZ 主页</a>
+    <footer class="footer"><a class="wfz-home" href="https://wfz521.com/" style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;white-space:nowrap;font:600 13px/1.5 system-ui,sans-serif;color:inherit;text-decoration:none;padding:5px 0;"><svg aria-hidden="true" width="21" height="21" style="flex:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#124c47"/><circle cx="30.7" cy="12.5" r="4.1" fill="#ffc17a"/><path d="m6.5 17 8 15L22 16l7.5 16 7-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>WFZ Home</a>
         <p>Data: CCF Recommended List 7th Edition (2026-03) · <a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank">CCF Official</a></p>
         <p>Built with ❤️ for the CS research community</p>
     </footer>
 
-    <script src="js/i18n.js?v=3"></script>
-    <script src="js/data-loader.js?v=2"></script>
-    <script src="js/renderer.js?v=2"></script>
-    <script src="js/timeline.js?v=2"></script>
-    <script src="js/timeline-vertical.js?v=1"></script>
-    <script src="js/search.js?v=2"></script>
-    <script src="js/app.js?v=2"></script>
+    <script src="js/i18n.js?v=20261215"></script>
+    <script src="js/data-loader.js?v=20261215"></script>
+    <script src="js/renderer.js?v=20261215"></script>
+    <script src="js/timeline.js?v=20261215"></script>
+    <script src="js/timeline-vertical.js?v=20261215"></script>
+    <script src="js/search.js?v=20261215"></script>
+    <script src="js/app.js?v=20261215"></script>
     <noscript>
         <div style="text-align:center;padding:40px;color:#dc2626;">
             ⚠️ 请启用JavaScript以使用本网站 / Please enable JavaScript to use this site.

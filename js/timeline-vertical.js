@@ -5,6 +5,8 @@ const VerticalTimeline = {
     MONTHS: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
 
     render(venues) {
+        const zh = I18N.locale === 'zh';
+        const months = zh ? this.MONTHS : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
         const header = document.getElementById('verticalHeader');
         const body = document.getElementById('verticalBody');
         if (!header || !body) return;
@@ -39,15 +41,15 @@ const VerticalTimeline = {
         const years = Object.keys(byYear).sort();
         if (years.length === 0) {
             header.innerHTML = '';
-            body.innerHTML = '<div style="text-align:center;padding:60px;color:var(--color-text-muted);">暂无数据</div>';
+            body.innerHTML = '<div style="text-align:center;padding:60px;color:var(--color-text-muted);">' + I18N.t('noTimeline') + '</div>';
             return;
         }
         const now = new Date();
 
         header.innerHTML = `<div style="display:flex;align-items:center;gap:12px;padding:10px 20px;">
-            <span style="font-size:1rem;font-weight:700;">📅 投稿 → 录用时间轴</span>
-            <span style="font-size:0.7rem;color:var(--rank-a);background:var(--rank-a-bg);padding:2px 10px;border-radius:9999px;">📍 ${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日</span>
-            <span style="font-size:0.6rem;color:var(--color-text-muted);">🟢左=投稿 🟠右=录用</span>
+            <span style="font-size:1rem;font-weight:700;">📅 ${zh ? '投稿 → 录用时间轴' : 'Submission → notification'}</span>
+            <span style="font-size:0.7rem;color:var(--rank-a);background:var(--rank-a-bg);padding:2px 10px;border-radius:9999px;">📍 ${now.toLocaleDateString(zh ? 'zh-CN' : 'en-US')}</span>
+            <span style="font-size:0.6rem;color:var(--color-text-muted);">${zh ? '🟢左=投稿 🟠右=录用' : '🟢 Submissions · 🟠 Notifications'}</span>
         </div>`;
 
         const H = 28; // px per day
@@ -71,7 +73,7 @@ const VerticalTimeline = {
             }
 
             html += `<div class="vt-column">
-                <div class="vt-year-title">${year} 年 — 🟢投稿 ${entries.filter(e => e.sub && e.sub.date.getFullYear() == year).length}个  🟠录用 ${entries.filter(e => e.not && e.not.date.getFullYear() == year).length}个</div>
+                <div class="vt-year-title">${year} — 🟢${I18N.t('submissionDeadline')} ${entries.filter(e => e.sub && e.sub.date.getFullYear() == year).length}  🟠${I18N.t('notification')} ${entries.filter(e => e.not && e.not.date.getFullYear() == year).length}</div>
                 <div class="vt-timeline-single" style="position:relative;min-height:${366*H}px;">`;
 
             // Center line
@@ -80,7 +82,7 @@ const VerticalTimeline = {
             // Month labels on center line
             for (let m = 0; m < 12; m++) {
                 const top = m * 31 * H;
-                html += `<div class="vt-month-marker" style="top:${top}px">${this.MONTHS[m]}</div>`;
+                html += `<div class="vt-month-marker" style="top:${top}px">${months[m]}</div>`;
             }
 
             // Now marker
@@ -100,7 +102,7 @@ const VerticalTimeline = {
                 if (day.left.length > 0) {
                     const labels = day.left.join(', ');
                     html += `<div class="vt-entry-left" style="top:${top}px">
-                        <span class="vt-entry-date">${this.MONTHS[m]}${d}日</span>
+                        <span class="vt-entry-date">${months[m]}${zh ? '' : ' '}${d}${zh ? '日' : ''}</span>
                         <span class="vt-entry-label">${labels}</span>
                     </div>`;
                 }
@@ -108,7 +110,7 @@ const VerticalTimeline = {
                     const labels = day.right.join(', ');
                     html += `<div class="vt-entry-right" style="top:${top}px">
                         <span class="vt-entry-label">${labels}</span>
-                        <span class="vt-entry-date">${this.MONTHS[m]}${d}日</span>
+                        <span class="vt-entry-date">${months[m]}${zh ? '' : ' '}${d}${zh ? '日' : ''}</span>
                     </div>`;
                 }
             }

@@ -59,9 +59,9 @@ const Timeline = {
 
         if (isJournal) {
             const jItems = [
-                { key: 'submission_deadline', label: '投稿截止' },
-                { key: 'notification', label: '一审结果' },
-                { key: 'camera_ready', label: '修回截止' },
+                { key: 'submission_deadline', label: this.t('submissionDeadline') },
+                { key: 'notification', label: I18N.locale === 'zh' ? '一审结果' : 'First decision' },
+                { key: 'camera_ready', label: I18N.locale === 'zh' ? '修回截止' : 'Revision due' },
             ];
             for (const item of jItems) {
                 if (timeline[item.key]) {
@@ -86,7 +86,7 @@ const Timeline = {
                 const cls = this.urgencyClass(timeline[item.key]);
                 const di = this.daysUntil(timeline[item.key]);
                 const dt = (di && di.days != null && !di.past) ? ` (${di.days}d)` : '';
-                const lt = (item.key === 'submission_deadline') ? `<br><span style="font-size:0.6rem;color:var(--color-text-muted);">🕐 ${this.toLocalTime(timeline[item.key], tz)} 本地</span>` : '';
+                const lt = (item.key === 'submission_deadline') ? `<br><span style="font-size:0.6rem;color:var(--color-text-muted);">🕐 ${this.toLocalTime(timeline[item.key], tz)} ${this.t('localTime')}</span>` : '';
                 rows.push(`<div class="timeline-row"><span class="timeline-label">${item.label}</span><span class="timeline-value ${cls}">${this.formatFullDate(timeline[item.key], tz)}${dt}${lt}</span></div>`);
             }
         }

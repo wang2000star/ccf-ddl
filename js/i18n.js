@@ -2,10 +2,11 @@
  * i18n.js - Internationalization for zh/en bilingual support
  */
 const I18N = {
-    locale: 'zh', // default
+    locale: new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en',
 
     strings: {
         zh: {
+            cards: '📇 卡片', vertical: '📅 时间轴', today: '今天截止',
             appTitle: 'CCF 会议/期刊时间线',
             searchPlaceholder: '搜索名称或缩写...',
             typeConference: '会议',
@@ -52,6 +53,7 @@ const I18N = {
             ganttConference: '会议',
         },
         en: {
+            cards: '📇 Cards', vertical: '📅 Timeline', today: 'Due today', localTime: 'Local time',
             appTitle: 'CCF Conference/Journal Timeline',
             searchPlaceholder: 'Search by name or abbreviation...',
             typeConference: 'Conferences',
@@ -110,9 +112,22 @@ const I18N = {
 
     toggle() {
         this.setLocale(this.locale === 'zh' ? 'en' : 'zh');
+        const url = new URL(location.href);
+        if (this.locale === 'zh') url.searchParams.set('lang', 'zh');
+        else url.searchParams.delete('lang');
+        history.replaceState(null, '', url);
     },
 
     updateDOM() {
+        const zh = this.locale === 'zh';
+        document.documentElement.lang = zh ? 'zh-CN' : 'en';
+        document.title = this.t('appTitle');
+        const toggle = document.querySelector('#langToggle');
+        toggle.textContent = zh ? 'English' : '简体中文';
+        toggle.lang = zh ? 'en' : 'zh-CN';
+        const home = document.querySelector('.wfz-home');
+        home.lastChild.textContent = zh ? 'WFZ 主页' : 'WFZ Home';
+        home.href = zh ? 'https://wfz521.com/zh-CN/' : 'https://wfz521.com/';
         // Update text content
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
